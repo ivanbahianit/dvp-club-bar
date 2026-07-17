@@ -32,7 +32,7 @@
     <div class="navbar__logo">
       <a href="#home">
         <img src="src/images/logo.png" alt="D'VP Club and Bar logo">
-        <span>DVP Club and Bar</span>
+        <span>D'VP CLUB & BAR</span>
       </a>
     </div>
 
@@ -92,14 +92,48 @@
        About
        ========================================================== -->
   <section class="section" id="about">
-    <p class="section__label">No.1 Nightlife Spot</p>
-    <h2 class="section__title">About the Club</h2>
-    <p class="section__text">
-      D'VP Club and Bar has grown into one of the go-to nightlife spots in the area,
-      known for its energy, its lineup of DJs and live entertainment, and a crowd that
-      keeps coming back. This is where the night really starts.
-    </p>
-  </section>
+  <p class="section__label">No.1 Nightlife Spot</p>
+  <h2 class="section__title">About the Club</h2>
+  <p class="section__text">
+    D'VP Club and Bar has grown into one of the go-to nightlife spots in the area,
+    known for its energy, its lineup of DJs and live entertainment, and a crowd that
+    keeps coming back. This is where the night really started — and where it's grown since.
+  </p>
+
+  <div class="timeline">
+    <div class="timeline__item">
+      <img src="src/images/dvp-1.jpg" alt="DVP Club and Bar first location" class="timeline__img" loading="lazy">
+      <div class="timeline__content">
+        <p class="timeline__version">DVP 1.0</p>
+        <p class="timeline__location">Judge P Carillo, Malaybalay City, 8700 Bukidnon</p>
+      </div>
+    </div>
+
+    <div class="timeline__item">
+      <img src="src/images/dvp-2.jpg" alt="DVP Club and Bar second location" class="timeline__img" loading="lazy">
+      <div class="timeline__content">
+        <p class="timeline__version">DVP 2.0</p>
+        <p class="timeline__location">Pimentel Sreet, Malaybalay City, Bukidnon</p>
+      </div>
+    </div>
+
+    <div class="timeline__item">
+      <img src="src/images/dvp-3.jpg" alt="DVP Club and Bar third location" class="timeline__img" loading="lazy">
+      <div class="timeline__content">
+        <p class="timeline__version">DVP 3.0</p>
+        <p class="timeline__location">Abello St, Barangay 6, Malaybalay City, 8700 Bukidnon</p>
+      </div>
+    </div>
+
+    <div class="timeline__item timeline__item--current">
+      <img src="src/images/dvp-4.jpg" alt="DVP Club and Bar current location" class="timeline__img" loading="lazy">
+      <div class="timeline__content">
+        <p class="timeline__version">DVP Now</p>
+        <p class="timeline__location">Fortich St., 3rd Floor, Bethelda Bldg., Malaybalay</p>
+      </div>
+    </div>
+  </div>
+</section>
 
   <!-- ==========================================================
        Menu
@@ -109,9 +143,11 @@
     <h2 class="section__title">Menu</h2>
 
     <div class="menu-grid">
-
       <div class="menu-category">
-        <h3 class="menu-category__title">Hard Drinks</h3>
+        <button class="menu-category__toggle" aria-expanded="false">
+          <h3 class="menu-category__title">Hard Drinks</h3>
+          <span class="menu-category__icon">+</span>
+        </button>
         <ul class="menu-list">
           <li><span>Tanduay Select</span><span>₱299.00/set</span></li>
           <li><span>Zafiro Gin</span><span>₱599.00</span></li>
@@ -138,7 +174,10 @@
       </div>
 
       <div class="menu-category">
+      <button class="menu-category__toggle" aria-expanded="false">
         <h3 class="menu-category__title">Beer</h3>
+        <span class="menu-category__icon">+</span>
+      </button>
         <ul class="menu-list">
           <li><span>San Mig Light</span><span>₱80.00</span></li>
           <li><span>San Mig Flavoured</span><span>₱80.00</span></li>
@@ -156,7 +195,10 @@
       </div>
 
       <div class="menu-category">
+      <button class="menu-category__toggle" aria-expanded="false">
         <h3 class="menu-category__title">Cocktails</h3>
+        <span class="menu-category__icon">+</span>
+      </button>
         <ul class="menu-list">
           <li><span>Tequila Sunrise (1L)</span><span>₱299.00</span></li>
           <li><span>Bikini Martini (1L)</span><span>₱299.00</span></li>
@@ -170,13 +212,18 @@
       </div>
 
       <div class="menu-category">
-        <h3 class="menu-category__title">Soft Drinks</h3>
+        <button class="menu-category__toggle" aria-expanded="false">
+          <h3 class="menu-category__title">Beer</h3>
+          <span class="menu-category__icon">+</span>
+        </button>
         <ul class="menu-list">
           <li><span>Coke Cola (1.5L)</span><span>₱100.00</span></li>
           <li><span>Sprite (1.5L)</span><span>₱100.00</span></li>
           <li><span>Red Bull</span><span>₱120.00</span></li>
         </ul>
       </div>
+
+      
 
     </div>
   </section>

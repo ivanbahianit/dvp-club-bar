@@ -65,3 +65,11 @@ const navbar = document.querySelector('.navbar');
 window.addEventListener('scroll', () => {
   navbar.classList.toggle('is-scrolled', window.scrollY > 50);
 });
+// Collapsible menu categories
+document.querySelectorAll('.menu-category__toggle').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const list = btn.nextElementSibling;
+    const isOpen = list.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', isOpen);
+  });
+});
