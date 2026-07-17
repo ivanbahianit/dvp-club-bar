@@ -10,7 +10,7 @@ A fully responsive nightlife/bar website built entirely from scratch with **HTML
 
 ## Screenshot
 
-'/src/images/logo.png'
+![DVP Club and Bar homepage](src/images/featured-live.png)
 
 ---
 
