@@ -1,0 +1,610 @@
+/* ==========================================================================
+   DVP Club & Bar — Final Stylesheet (responsive fix)
+   Palette + fonts pulled from the logo (cyan / magenta / purple neon)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600&display=swap');
+
+/* --------------------------------------------------------------------------
+   Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --color-bg: #0a0a0f;
+  --color-bg-alt: #151520;
+  --color-cyan: #3de0f0;
+  --color-magenta: #e63dd9;
+  --color-purple: #7b3de6;
+  --color-text: #f5f5f7;
+  --color-text-muted: #a3a3af;
+
+  --gradient-neon: linear-gradient(135deg, var(--color-cyan), var(--color-purple), var(--color-magenta));
+
+  --font-heading: 'Orbitron', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+}
+
+/* --------------------------------------------------------------------------
+   Reset
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar — CSS Grid layout (logo / links / actions each get their own column,
+   so they can never overlap regardless of screen width)
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-md) var(--space-xl);
+  background: transparent;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+  z-index: 100;
+}
+
+.navbar.is-scrolled {
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+.navbar__logo a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.navbar__logo img {
+  height: 40px;
+  width: auto;
+}
+
+.navbar__logo span {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.navbar__mobile-menu {
+  display: contents; /* on desktop, children behave as if directly in the grid */
+}
+
+.navbar__links {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+}
+
+.navbar__links a {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.navbar__links a:hover {
+  color: var(--color-cyan);
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  justify-self: end;
+}
+
+.navbar__contact {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.navbar__contact:hover {
+  color: var(--color-cyan);
+}
+
+/* Mobile hamburger toggle — hidden on desktop */
+.navbar__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 101;
+}
+
+.navbar__toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--color-cyan);
+  border-radius: 4px;
+  color: var(--color-cyan);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.btn:hover {
+  background: var(--color-cyan);
+  color: var(--color-bg);
+}
+
+.btn--solid {
+  background: var(--gradient-neon);
+  color: var(--color-bg);
+  border: none;
+  font-weight: 700;
+}
+
+.btn--solid:hover {
+  opacity: 0.9;
+}
+
+.btn--play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn--play:hover {
+  transform: scale(1.05);
+}
+
+.btn--play__icon {
+  font-size: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Hero section
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 0 var(--space-md);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,15,0.5) 0%, rgba(10,10,15,0.85) 100%);
+  z-index: -1;
+}
+
+.hero__tagline {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--color-cyan);
+  margin-bottom: var(--space-sm);
+  letter-spacing: 0.05em;
+}
+
+.hero__title {
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: var(--space-lg);
+}
+
+.hero__title--outline {
+  -webkit-text-stroke: 2px var(--color-cyan);
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.hero__actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   Mute toggle
+   -------------------------------------------------------------------------- */
+.mute-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+}
+
+/* --------------------------------------------------------------------------
+   Video modal
+   -------------------------------------------------------------------------- */
+.video-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-modal.is-open {
+  display: flex;
+}
+
+.video-modal__inner {
+  position: relative;
+  width: min(90vw, 900px);
+}
+
+.video-modal__inner video {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.video-modal__close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: none;
+  border: none;
+  color: var(--color-text);
+  font-size: 2rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.video-modal__close:hover {
+  color: var(--color-cyan);
+}
+
+/* --------------------------------------------------------------------------
+   Section base
+   -------------------------------------------------------------------------- */
+.section {
+  padding: var(--space-xl) var(--space-lg);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section--alt {
+  background-color: var(--color-bg-alt);
+}
+
+.section__label {
+  color: var(--color-magenta);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+
+.section__title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.section__text {
+  color: var(--color-text-muted);
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Menu section
+   -------------------------------------------------------------------------- */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-lg);
+  text-align: left;
+}
+
+.menu-category__title {
+  color: var(--color-magenta);
+  font-size: 1.1rem;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.menu-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.menu-list li span:first-child {
+  color: var(--color-text);
+}
+
+.menu-list li span:last-child {
+  color: var(--color-cyan);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Events section
+   -------------------------------------------------------------------------- */
+.event-feature {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+  margin-top: var(--space-lg);
+  background: var(--color-bg-alt);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: var(--space-lg);
+}
+
+.event-feature__poster {
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.event-feature__details {
+  text-align: left;
+}
+
+.event-feature__caption {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+}
+
+/* --------------------------------------------------------------------------
+   Gallery section
+   -------------------------------------------------------------------------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: transform 0.3s ease;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.03);
+}
+
+/* --------------------------------------------------------------------------
+   Contact section
+   -------------------------------------------------------------------------- */
+.contact__info {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.contact__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  text-align: left;
+}
+
+.contact__row p {
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.contact__icon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--color-cyan);
+}
+
+.contact__row--fb {
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin-top: var(--space-sm);
+}
+
+.contact__row--fb a {
+  color: var(--color-cyan);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.contact__row--fb a:hover {
+  color: var(--color-magenta);
+}
+
+.contact__actions {
+  text-align: center;
+  margin-top: var(--space-xl);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — tablet & mobile
+   Breakpoint moved up to 1024px: with 5 links + Contact + a button + logo
+   text, the desktop layout runs out of room before the old 768px cutoff.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .navbar {
+    grid-template-columns: auto auto; /* logo + toggle only */
+    justify-content: space-between;
+  }
+
+  .navbar__toggle {
+    display: flex;
+  }
+
+  .navbar__mobile-menu {
+    display: none; /* overrides the desktop `display: contents` */
+    flex-direction: column;
+    gap: var(--space-lg);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--color-bg);
+    padding: var(--space-lg);
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .navbar__mobile-menu.is-open {
+    display: flex;
+  }
+
+  .navbar__links {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .navbar__actions {
+    flex-direction: column;
+    gap: var(--space-md);
+    justify-self: center;
+  }
+
+  .event-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .event-feature__details {
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar {
+    padding: var(--space-md) var(--space-lg);
+  }
+}
+
+.event-feature__date {
+  color: var(--color-cyan);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+}
+
+.event-feature__title {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-lg);
+}
+
+.event-feature__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.event-feature__meta li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.event-feature__meta svg {
+  flex-shrink: 0;
+  color: var(--color-cyan);
+  margin-top: 0.1rem;
+}
